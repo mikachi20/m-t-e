@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Test Environment URL Builder",
+  "version": "1.0.0",
+  "description": "結合試験用の環境URLを簡単に作成・管理できるツール",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ENV Builder"
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ]
+}

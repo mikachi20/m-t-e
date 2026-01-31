@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+
+  <!-- Link Icon -->
+  <g fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- First link part -->
+    <path d="M52 76 L40 88 A16 16 0 0 1 40 64 L56 48"/>
+    <!-- Second link part -->
+    <path d="M76 52 L88 40 A16 16 0 0 1 88 64 L72 80"/>
+    <!-- Connecting line -->
+    <line x1="48" y1="80" x2="80" y2="48"/>
+  </g>
+
+  <!-- Sparkle decorations -->
+  <circle cx="100" cy="28" r="4" fill="white" opacity="0.8"/>
+  <circle cx="28" cy="100" r="3" fill="white" opacity="0.6"/>
+  <circle cx="108" cy="56" r="2" fill="white" opacity="0.5"/>
+</svg>

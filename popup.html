@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test ENV URL Builder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🔗</span>
+        <h1>ENV Builder</h1>
+      </div>
+      <p class="subtitle">テスト環境URLをかんたん作成</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Environment Selection -->
+      <section class="section">
+        <label class="section-label">
+          <span class="label-icon">🌐</span>
+          環境を選択
+        </label>
+        <div class="env-selector">
+          <button class="env-btn active" data-env="prod">
+            <span class="env-emoji">🏢</span>
+            <span class="env-name">本番</span>
+          </button>
+          <button class="env-btn" data-env="stg">
+            <span class="env-emoji">🧪</span>
+            <span class="env-name">STG</span>
+          </button>
+          <button class="env-btn" data-env="pr">
+            <span class="env-emoji">🔀</span>
+            <span class="env-name">PR</span>
+          </button>
+        </div>
+
+        <!-- PR Number Input (hidden by default) -->
+        <div class="pr-input-wrapper hidden" id="prInputWrapper">
+          <label class="input-label">PR番号</label>
+          <input type="text" id="prNumber" class="input-field" placeholder="例: 1234">
+        </div>
+      </section>
+
+      <!-- Query Parameters -->
+      <section class="section">
+        <label class="section-label">
+          <span class="label-icon">⚙️</span>
+          パラメータ設定
+        </label>
+
+        <div class="param-group">
+          <label class="input-label">testid</label>
+          <div class="combo-box" data-field="testId">
+            <input type="text" id="testId" class="input-field combo-input" placeholder="テストIDを入力" autocomplete="off">
+            <div class="combo-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="param-group">
+          <label class="input-label">test_env1</label>
+          <div class="combo-box" data-field="testEnv1">
+            <input type="text" id="testEnv1" class="input-field combo-input" placeholder="値を入力" autocomplete="off">
+            <div class="combo-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="param-group">
+          <label class="input-label">test_env2</label>
+          <div class="combo-box" data-field="testEnv2">
+            <input type="text" id="testEnv2" class="input-field combo-input" placeholder="値を入力" autocomplete="off">
+            <div class="combo-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <!-- Custom Parameters -->
+        <div id="customParams" class="custom-params"></div>
+
+        <!-- Add Parameter Input -->
+        <div id="addParamForm" class="add-param-form hidden">
+          <input type="text" id="newParamName" class="input-field" placeholder="パラメータ名を入力">
+          <button type="button" id="confirmAddParam" class="confirm-add-btn">追加</button>
+          <button type="button" id="cancelAddParam" class="cancel-add-btn">✕</button>
+        </div>
+
+        <button type="button" id="addParamBtn" class="add-param-btn">
+          <span class="add-icon">＋</span>
+          パラメータを追加
+        </button>
+      </section>
+
+      <!-- Generated URL -->
+      <section class="section url-section">
+        <label class="section-label">
+          <span class="label-icon">✨</span>
+          生成されたURL
+        </label>
+        <div class="url-display">
+          <span id="generatedUrl" class="url-text">URLがここに表示されます</span>
+        </div>
+        <div class="url-actions">
+          <button id="copyBtn" class="action-btn copy-btn">
+            <span class="btn-icon">📋</span>
+            コピー
+          </button>
+          <button id="openBtn" class="action-btn open-btn">
+            <span class="btn-icon">🚀</span>
+            開く
+          </button>
+          <button id="saveBtn" class="action-btn save-btn">
+            <span class="btn-icon">💾</span>
+            保存
+          </button>
+        </div>
+      </section>
+
+      <!-- Saved URLs -->
+      <section class="section saved-section">
+        <div class="section-header">
+          <label class="section-label">
+            <span class="label-icon">📚</span>
+            保存したURL
+          </label>
+          <button id="toggleSaved" class="toggle-btn">
+            <span class="toggle-icon">▼</span>
+          </button>
+        </div>
+        <div id="savedList" class="saved-list collapsed">
+          <!-- Saved items will be rendered here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+      <span class="toast-icon">✓</span>
+      <span class="toast-message"></span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
